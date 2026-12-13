@@ -101,7 +101,7 @@ internal class ShoppingModule(
             ShoppingParser.parseAdd(rawArg)
         } else {
             ShoppingParser.parseAdd(context.request?.content.orEmpty())
-        }.distinctBy { it.name.lowercase() }
+        }.distinctBy { ShoppingText.normalize(it.name) }
 
         if (parsed.isEmpty()) {
             return ToolCallResult.failure(

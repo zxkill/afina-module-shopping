@@ -105,8 +105,10 @@ internal class ShoppingRepository(private val file: File) {
             }
             if (contains.isNotEmpty()) return contains
 
+            // Short words get a tighter threshold: "сыр" must not match "сок".
+            val maxDistance = if (q.length <= 4) 1 else 2
             return items.filter {
-                it.normalized.length >= 3 && ShoppingText.distance(it.normalized, q) <= 2
+                it.normalized.length >= 3 && ShoppingText.distance(it.normalized, q) <= maxDistance
             }
         }
         return emptyList()
