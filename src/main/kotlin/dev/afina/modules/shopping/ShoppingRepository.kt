@@ -192,7 +192,7 @@ internal class ShoppingRepository(private val file: File) {
     }
 
     fun repeat(): RepeatResult {
-        val archive = active()
+        val activeItems = active()
         val latest = withDb { db ->
             db.rawQuery(
                 "SELECT MAX(archived_at) FROM shopping_items WHERE archived_at IS NOT NULL",
@@ -212,7 +212,7 @@ internal class ShoppingRepository(private val file: File) {
                 }
             }
         } else {
-            archive.filter { it.done }
+            activeItems.filter { it.done }
         }
         if (source.isEmpty()) return RepeatResult(0, 0)
         var added = 0

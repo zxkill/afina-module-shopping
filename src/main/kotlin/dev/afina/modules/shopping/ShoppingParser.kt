@@ -91,11 +91,6 @@ internal object ShoppingParser {
             .filter { it.isNotBlank() && it != "Все" }
     }
 
-    fun splitArgs(raw: String): List<String> =
-        ShoppingText.splitItems(ShoppingText.normalize(raw))
-            .map { ShoppingText.displayName(it) }
-            .filter { it.isNotBlank() }
-
     private fun removePhrases(text: String, phrases: List<String>): String {
         var out = text
         for (phrase in phrases.sortedByDescending { it.length }) {
