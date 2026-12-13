@@ -1,0 +1,258 @@
+{
+  "manifestVersion": 1,
+  "apiVersion": 1,
+  "id": "shopping",
+  "name": "Покупки",
+  "version": "0.1.0",
+  "author": "Afina Core",
+  "description": "Личный список покупок: добавление голосом, отметка купленного и виджет на дашборде.",
+  "type": "dex",
+  "category": "shopping",
+  "minServerVersion": "0.6.19",
+  "official": true,
+  "defaultEnabled": false,
+  "permissions": [
+    "shopping.read",
+    "shopping.write",
+    "shopping.delete"
+  ],
+  "tools": [
+    {
+      "name": "shopping_add",
+      "description": "Добавить товар в личный список покупок. Можно передать несколько товаров через запятую.",
+      "timeoutMs": 5000,
+      "permissions": [
+        "shopping.write"
+      ],
+      "confirmation": "never",
+      "args": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string",
+            "title": "Товар",
+            "description": "Название товара; можно несколько через запятую",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "quantity": {
+            "type": "string",
+            "title": "Количество",
+            "description": "Например, 2 л или 1 кг",
+            "maxLength": 50
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "shopping_list",
+      "description": "Показать текущий личный список покупок.",
+      "timeoutMs": 5000,
+      "permissions": [
+        "shopping.read"
+      ],
+      "confirmation": "never",
+      "args": {
+        "type": "object",
+        "properties": {
+          "includeDone": {
+            "type": "boolean",
+            "title": "Показывать купленное",
+            "description": "Показать и отмеченные товары"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "shopping_check",
+      "description": "Отметить товар купленным или вернуть его в список покупок.",
+      "timeoutMs": 5000,
+      "permissions": [
+        "shopping.write"
+      ],
+      "confirmation": "never",
+      "args": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string",
+            "title": "Товар",
+            "description": "Название товара; можно несколько через запятую",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "done": {
+            "type": "boolean",
+            "title": "Куплено",
+            "description": "true — отметить купленным, false — вернуть в список"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "shopping_delete",
+      "description": "Удалить товар из личного списка покупок.",
+      "timeoutMs": 5000,
+      "permissions": [
+        "shopping.delete"
+      ],
+      "confirmation": "sensitive",
+      "args": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string",
+            "title": "Товар",
+            "description": "Название товара; можно несколько через запятую",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "shopping_clear",
+      "description": "Очистить купленное или весь список покупок.",
+      "timeoutMs": 8000,
+      "permissions": [
+        "shopping.delete"
+      ],
+      "confirmation": "always",
+      "args": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "title": "Что очистить",
+            "description": "bought — только купленное, all — весь список",
+            "enum": [
+              "bought",
+              "all"
+            ]
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "shopping_repeat",
+      "description": "Добавить товары из прошлой закупки.",
+      "timeoutMs": 8000,
+      "permissions": [
+        "shopping.write"
+      ],
+      "confirmation": "never",
+      "args": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ],
+  "intents": {
+    "shopping.add": "shopping_add",
+    "shopping.list": "shopping_list",
+    "shopping.check": "shopping_check",
+    "shopping.uncheck": "shopping_check",
+    "shopping.delete": "shopping_delete",
+    "shopping.clear": "shopping_clear",
+    "shopping.clear_bought": "shopping_clear",
+    "shopping.repeat": "shopping_repeat"
+  },
+  "sdkVersion": 1,
+  "entryPoint": "dev.afina.modules.shopping.EntryPoint",
+  "widgets": [
+    {
+      "id": "shopping.list",
+      "name": "Покупки",
+      "description": "Остаток личного списка и быстрая отметка",
+      "sizes": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "defaultSize": "medium",
+      "refreshSec": 60,
+      "provider": true
+    }
+  ],
+  "triggers": [
+    {
+      "intent": "shopping.add",
+      "phrases": [
+        "в список покупок",
+        "в покупки",
+        "в список продуктов"
+      ]
+    },
+    {
+      "intent": "shopping.list",
+      "phrases": [
+        "список покупок",
+        "что купить",
+        "что нужно купить",
+        "покажи покупки",
+        "что в покупках"
+      ]
+    },
+    {
+      "intent": "shopping.check",
+      "phrases": [
+        "куплен",
+        "я купил",
+        "я купила"
+      ]
+    },
+    {
+      "intent": "shopping.uncheck",
+      "phrases": [
+        "не куплен"
+      ],
+      "params": {
+        "done": "false"
+      }
+    },
+    {
+      "intent": "shopping.delete",
+      "phrases": [
+        "из списка покупок",
+        "из покупок",
+        "убери из списка"
+      ]
+    },
+    {
+      "intent": "shopping.clear",
+      "phrases": [
+        "очисти список покупок",
+        "очисти покупки",
+        "удали всё из списка покупок"
+      ],
+      "params": {
+        "mode": "all"
+      }
+    },
+    {
+      "intent": "shopping.clear_bought",
+      "phrases": [
+        "очисти купленное",
+        "убери купленное",
+        "очисти отмеченное"
+      ],
+      "params": {
+        "mode": "bought"
+      }
+    },
+    {
+      "intent": "shopping.repeat",
+      "phrases": [
+        "повтори прошлый список",
+        "как в прошлый раз",
+        "повтори список покупок"
+      ]
+    }
+  ]
+}
