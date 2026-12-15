@@ -3,14 +3,15 @@
   "apiVersion": 1,
   "id": "shopping",
   "name": "Покупки",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Afina Core",
   "description": "Личный список покупок: добавление голосом, отметка купленного и виджет на дашборде.",
   "type": "dex",
   "category": "shopping",
-  "minServerVersion": "0.6.19",
+  "minServerVersion": "0.7.23",
   "official": true,
   "defaultEnabled": false,
+  "requiresUser": true,
   "permissions": [
     "shopping.read",
     "shopping.write",
@@ -19,6 +20,7 @@
   "tools": [
     {
       "name": "shopping_add",
+      "title": "Добавить в список",
       "description": "Добавить товар в личный список покупок. Можно передать несколько товаров через запятую.",
       "timeoutMs": 5000,
       "permissions": [
@@ -47,6 +49,7 @@
     },
     {
       "name": "shopping_list",
+      "title": "Показать список",
       "description": "Показать текущий личный список покупок.",
       "timeoutMs": 5000,
       "permissions": [
@@ -67,6 +70,7 @@
     },
     {
       "name": "shopping_check",
+      "title": "Отметить купленным",
       "description": "Отметить товар купленным или вернуть его в список покупок.",
       "timeoutMs": 5000,
       "permissions": [
@@ -94,6 +98,7 @@
     },
     {
       "name": "shopping_delete",
+      "title": "Удалить из списка",
       "description": "Удалить товар из личного списка покупок.",
       "timeoutMs": 5000,
       "permissions": [
@@ -116,6 +121,7 @@
     },
     {
       "name": "shopping_clear",
+      "title": "Очистить список",
       "description": "Очистить купленное или весь список покупок.",
       "timeoutMs": 8000,
       "permissions": [
@@ -140,6 +146,7 @@
     },
     {
       "name": "shopping_repeat",
+      "title": "Повторить покупки",
       "description": "Добавить товары из прошлой закупки.",
       "timeoutMs": 8000,
       "permissions": [
