@@ -5,8 +5,9 @@
 
 ## Что важно
 
-- `manifest.json`: id `shopping`, version `0.1.0`, `minServerVersion` `0.6.19`,
-  entryPoint `dev.afina.modules.shopping.EntryPoint`.
+- `manifest.json`: id `shopping`, version `0.1.1`, `minServerVersion` `0.7.23`,
+  `requiresUser: true`, entryPoint `dev.afina.modules.shopping.EntryPoint`.
+  У инструментов есть `title` для панели и промпта.
 - Инструменты: `shopping_add`, `shopping_list`, `shopping_check`,
   `shopping_delete`, `shopping_clear`, `shopping_repeat`.
 - База: `module-data/shopping/<userId>/shopping.db`; таблица `shopping_items`.
